@@ -1,0 +1,27 @@
+name: Wrong or missing risk label
+description: A safe change was flagged, or a risky one wasn't
+labels: [labels]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please replace private code with a short made-up example.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - A safe change was flagged
+        - A risky change wasn't flagged
+    validations:
+      required: true
+  - type: input
+    id: label
+    attributes:
+      label: Which label?
+      placeholder: SQL injection
+  - type: textarea
+    id: code
+    attributes:
+      label: Short example, with the programming language
+    validations:
+      required: true
